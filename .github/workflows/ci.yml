@@ -11,14 +11,17 @@ jobs:
   build-and-test:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # ブラウザで動く Web アプリなので、ビルドとテストは Linux だけで確かめる。
+        # macOS の実行環境は混雑時に割り当てられず取り消されることがあり、
+        # Dependabot の自動マージが止まる原因になっていた (2026-12-11)。
+        os: [ubuntu-latest]
         node-version: [22]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install dependencies
