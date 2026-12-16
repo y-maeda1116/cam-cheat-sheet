@@ -20,7 +20,7 @@ export function createGlossary(
   groups: readonly GlossaryGroup[],
   options: GlossaryOptions = {}
 ): HTMLElement {
-  const section = el("section", "flex flex-col gap-6");
+  const section = el("section", "glossary-section flex flex-col gap-6");
   section.setAttribute("aria-label", options.ariaLabel ?? "用語集");
 
   section.append(

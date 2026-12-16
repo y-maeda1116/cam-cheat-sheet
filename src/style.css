@@ -58,7 +58,7 @@
     --color-lcd-dark: #fbeed8;
     --color-warn: #cb2f3a;
     --color-ink: #211f1a;
-    --color-dim: #6f727c;
+    --color-dim: #5f626b;
     color-scheme: light;
   }
 }
@@ -224,4 +224,16 @@ body {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* 画面外のカード・用語集は初回の描画計算を後回しにして、起動時のメインスレッド負荷を減らす */
+.scene-card,
+.glossary-section {
+  content-visibility: auto;
+}
+.scene-card {
+  contain-intrinsic-size: auto 26rem;
+}
+.glossary-section {
+  contain-intrinsic-size: auto 40rem;
 }
