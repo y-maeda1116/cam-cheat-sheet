@@ -3,6 +3,38 @@
 
 @import "tailwindcss";
 
+/* 自己ホストのフォント。サイトで使う文字だけに絞ったサブセット（Google Fonts の text= で取得）。
+   Google Fonts の CSS は日本語を多数のスライスに分けて配るため、外部 CSS の描画ブロックと
+   大量のフォント取得が起きていた。文字を追加したら取り直すこと。 */
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/noto-sans-jp-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/noto-sans-jp-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/ibm-plex-mono-600.woff2") format("woff2");
+}
+
 @theme {
   --color-body: #17181b;
   --color-panel: #1f2126;
